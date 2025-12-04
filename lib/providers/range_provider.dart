@@ -4,6 +4,7 @@ import '../services/range_service.dart';
 
 class RangeProvider extends ChangeNotifier {
   final RangeService _service = RangeService();
+  TextEditingController inputController = TextEditingController();
 
   List<RangeModel> ranges = [];
   double inputValue = 0;

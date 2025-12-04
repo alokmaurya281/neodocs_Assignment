@@ -41,7 +41,7 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Error: \${provider.error}'),
+                          Text('Error: ${provider.error}'),
                           const SizedBox(height: 12),
                           ElevatedButton(onPressed: provider.loadRanges, child: const Text('Retry'))
                         ],
@@ -54,24 +54,30 @@ class HomeScreen extends StatelessWidget {
                         RangeBarWidget(ranges: provider.ranges, value: provider.inputValue),
                         const SizedBox(height: 24),
 
-                        // Input row - styled like the screenshot: rounded box with value and arrow button
                         Row(
                           children: [
                             Expanded(
                               child: Container(
-                                height: 60,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(28),
                                   border: Border.all(color: Colors.grey.shade400, width: 2),
                                 ),
-                                child: Center(
-                                  child: Text(provider.inputValue.toInt().toString(), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+                                child: TextField(
+                                  keyboardType: TextInputType.number,
+                                  controller: provider.inputController,
+                                
+                                  decoration: const InputDecoration(
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12), hintText: 'Enter value', border: InputBorder.none),
+
+                                  // child: Text(provider.inputValue.toInt().toString(), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
                                 ),
                               ),
                             ),
                             const SizedBox(width: 12),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () {
+                                provider.updateInput(provider.inputController.text);
+                              },
                               child: Container(
                                 width: 56,
                                 height: 56,
@@ -87,12 +93,12 @@ class HomeScreen extends StatelessWidget {
 
                         const SizedBox(height: 16),
 
-                        // TextField below for entering number
-                        TextField(
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(labelText: 'Enter value', border: OutlineInputBorder()),
-                          onChanged: provider.updateInput,
-                        ),
+                        // // TextField below for entering number
+                        // TextField(
+                        //   keyboardType: TextInputType.number,
+                        //   decoration: const InputDecoration(labelText: 'Enter value', border: OutlineInputBorder()),
+                        //   onChanged: provider.updateInput,
+                        // ),
                       ],
                     ),
         ),
